@@ -9,6 +9,35 @@ Galaxy A22 5G **SC-56B**（docomo版）の純正One UIで、フラッグシッ�
 > SC-56B stock One UI, by bind-mounting a modified copy of
 > `floating_feature.xml` at boot. The stock file is never modified.
 
+## Features / 有効化できる機能
+
+### English
+
+- **Screen Recorder** — unlocks Samsung's built-in screen recorder tile in Quick Settings (verified on SC-56B)
+- **Recorder menu cleanup** — hides the PiP (front-camera overlay) item from the recorder options
+- **Advanced screenshot editing** — enables the advanced edit toolbar after taking a screenshot
+- **Game Launcher** — enables Game Launcher by default in the app drawer
+- **Dolby game profile** — enables Dolby Atmos game profile / default-on in games
+- **Battery health settings (BSOH)** — enables battery state-of-health settings
+- **HighEnd launcher animation** — flagship-style One UI Home animations
+
+Features other than the screen recorder are enabled by tag but not yet
+verified on real hardware; if the app itself is missing from the
+firmware, the flag alone will not make it appear.
+
+### 日本語
+
+- **画面録画** — Samsung純正の画面録画タイルをクイック設定に解放（SC-56Bで実機確認済み）
+- **録画メニュー調整** — 録画オプションからワイプ（前面カメラ小窓）項目を非表示
+- **スクリーンショット高度編集** — スクショ撮影後の高度な編集ツールバーを有効化
+- **Game Launcher** — アプリドロワーでGame Launcherをデフォルト有効化
+- **Dolbyゲームプロファイル** — ゲーム時のDolby Atmosプロファイル／デフォルトオンを有効化
+- **バッテリー状態表示（BSOH）** — バッテリーの劣化状態（State of Health）設定を有効化
+- **ハイエンドランチャーアニメーション** — フラッグシップ機風のOne UI Homeアニメーション
+
+画面録画以外はタグ設定済みですが実機未確認です。アプリ自体が
+ファームウェアに入っていない機能は、フラグだけでは現れません。
+
 ## 仕組み
 
 起動時（post-fs-data）に `/system/etc/floating_feature.xml` をコピーし、
