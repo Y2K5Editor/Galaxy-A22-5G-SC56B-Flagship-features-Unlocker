@@ -1,6 +1,7 @@
 id=sc56b_screen_recorder
 name=SC56B Flagship Feature
-version=v1.5
-versionCode=6
+version=v1.6
+versionCode=7
 author=Y2K5Editor
 description=Enables hidden flagship features on Galaxy A22 5G SC-56B via floating_feature.xml: screen recorder, advanced screenshot edit, Game Launcher, Dolby game profile, battery health (BSOH) settings, HighEnd launcher animation
+updateJson=https://raw.githubusercontent.com/Y2K5Editor/Galaxy-A22-5G-SC56B-Flagship-features-Unlocker/main/update.json
