@@ -21,9 +21,10 @@ Galaxy A22 5G **SC-56B**（docomo版）の純正One UIで、フラッグシッ�
 - **Battery health settings (BSOH)** — enables battery state-of-health settings
 - **HighEnd launcher animation** — flagship-style One UI Home animations
 
-Features other than the screen recorder are enabled by tag but not yet
-verified on real hardware; if the app itself is missing from the
-firmware, the flag alone will not make it appear.
+Verified on real hardware with v1.5, except Game Launcher: on One UI 5.1
+it is renamed Gaming Hub and already present in the drawer on the SC-56B,
+so this tag causes no visible change. The in-game overlay (performance
+mode switching etc.) is Game Booster, a separate feature.
 
 ### 日本語
 
@@ -35,8 +36,8 @@ firmware, the flag alone will not make it appear.
 - **バッテリー状態表示（BSOH）** — バッテリーの劣化状態（State of Health）設定を有効化
 - **ハイエンドランチャーアニメーション** — フラッグシップ機風のOne UI Homeアニメーション
 
-画面録画以外はタグ設定済みですが実機未確認です。アプリ自体が
-ファームウェアに入っていない機能は、フラグだけでは現れません。
+v1.5で実機検証済みです（Game Launcherのみ、Gaming Hubとして
+最初から存在するため変化なし）。
 
 ## 仕組み
 
@@ -56,15 +57,17 @@ firmware, the flag alone will not make it appear.
 |---|---|---|---|
 | 画面録画 | `SEC_FLOATING_FEATURE_FRAMEWORK_SUPPORT_SCREEN_RECORDER` | `TRUE` | ✅ 確認済み（起動約1分後にクイック設定へタイルが追加され、純正の録画ダイアログが動作） |
 | 録画メニュー調整（ワイプ項目を非表示） | `SEC_FLOATING_FEATURE_FRAMEWORK_CONFIG_SCREEN_RECORDER_ITEM` | `-pip` | ✅ 画面録画と同時導入 |
-| スクリーンショット高度編集 | `SEC_FLOATING_FEATURE_FRAMEWORK_SUPPORT_SCREEN_CAPTURE_ADVANCED_EDIT_VI` | `TRUE` | 未確認 |
-| Game Launcher | `SEC_FLOATING_FEATURE_GRAPHICS_SUPPORT_DEFAULT_GAMELAUNCHER_ENABLE` | `TRUE` | 未確認（v1.2で追加） |
-| Dolbyゲームプロファイル | `SEC_FLOATING_FEATURE_AUDIO_SUPPORT_DEFAULT_ON_DOLBY_IN_GAME` / `SEC_FLOATING_FEATURE_AUDIO_SUPPORT_DOLBY_GAME_PROFILE` | `TRUE` | 未確認（v1.2で追加） |
-| バッテリー状態表示（BSOH） | `SEC_FLOATING_FEATURE_BATTERY_SUPPORT_BSOH_SETTINGS` | `TRUE` | 未確認（v1.2で追加） |
-| ハイエンドランチャーアニメーション | `SEC_FLOATING_FEATURE_LAUNCHER_CONFIG_ANIMATION_TYPE` | `HighEnd` | 未確認（v1.3で追加） |
+| スクリーンショット高度編集 | `SEC_FLOATING_FEATURE_FRAMEWORK_SUPPORT_SCREEN_CAPTURE_ADVANCED_EDIT_VI` | `TRUE` | ✅ 確認済み（v1.5実機検証） |
+| Game Launcher | `SEC_FLOATING_FEATURE_GRAPHICS_SUPPORT_DEFAULT_GAMELAUNCHER_ENABLE` | `TRUE` | 変化なし（One UI 5.1ではGaming Hubとして最初からドロワーに存在）|
+| Dolbyゲームプロファイル | `SEC_FLOATING_FEATURE_AUDIO_SUPPORT_DEFAULT_ON_DOLBY_IN_GAME` / `SEC_FLOATING_FEATURE_AUDIO_SUPPORT_DOLBY_GAME_PROFILE` | `TRUE` | ✅ 確認済み（v1.5実機検証） |
+| バッテリー状態表示（BSOH） | `SEC_FLOATING_FEATURE_BATTERY_SUPPORT_BSOH_SETTINGS` | `TRUE` | ✅ 確認済み（v1.5実機検証） |
+| ハイエンドランチャーアニメーション | `SEC_FLOATING_FEATURE_LAUNCHER_CONFIG_ANIMATION_TYPE` | `HighEnd` | ✅ 確認済み（v1.5実機検証） |
 
-「未確認」は、タグは設定されるものの、この端末で実際に画面へ現れるか
-まだ確かめていないものです。アプリ自体がファームウェアに入っていない
-機能は、フラグだけでは出てきません。
+v1.5を実機検証し、Game Launcher以外は動作確認できました。
+Game LauncherはOne UI 5.1ではGaming Hubに改名されており、SC-56Bでは
+最初からドロワーに存在するため、このタグによる見た目の変化はありません。
+ゲーム中に開くオーバーレイ（パフォーマンスモード切替など）は
+Game Booster側の機能で、このタグとは別物です。
 
 なお、フラッシュ通知・超省電力モード・かんたんモードはSC-56Bでは
 最初から `TRUE` だったため、このモジュールでは触っていません。
