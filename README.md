@@ -20,6 +20,7 @@ Galaxy A22 5G **SC-56B**（docomo版）の純正One UIで、フラッグシッ�
 - **Dolby game profile** — enables Dolby Atmos game profile / default-on in games
 - **Battery health settings (BSOH)** — enables battery state-of-health settings
 - **HighEnd launcher animation** — flagship-style One UI Home animations
+- **Processing speed (performance mode)** — adds Settings > Processing speed (Optimized / High / Maximum), verified on SC-56B with v1.7
 
 Verified on real hardware with v1.5, except Game Launcher: on One UI 5.1
 it is renamed Gaming Hub and already present in the drawer on the SC-56B,
@@ -35,6 +36,7 @@ mode switching etc.) is Game Booster, a separate feature.
 - **Dolbyゲームプロファイル** — ゲーム時のDolby Atmosプロファイル／デフォルトオンを有効化
 - **バッテリー状態表示（BSOH）** — バッテリーの劣化状態（State of Health）設定を有効化
 - **ハイエンドランチャーアニメーション** — フラッグシップ機風のOne UI Homeアニメーション
+- **処理速度（パフォーマンスモード）** — 設定に「処理速度」（最適化／高速／最速）を追加。v1.7でSC-56B実機確認済み
 
 v1.5で実機検証済みです（Game Launcherのみ、Gaming Hubとして
 最初から存在するため変化なし）。
@@ -62,6 +64,7 @@ v1.5で実機検証済みです（Game Launcherのみ、Gaming Hubとして
 | Dolbyゲームプロファイル | `SEC_FLOATING_FEATURE_AUDIO_SUPPORT_DEFAULT_ON_DOLBY_IN_GAME` / `SEC_FLOATING_FEATURE_AUDIO_SUPPORT_DOLBY_GAME_PROFILE` | `TRUE` | ✅ 確認済み（v1.5実機検証） |
 | バッテリー状態表示（BSOH） | `SEC_FLOATING_FEATURE_BATTERY_SUPPORT_BSOH_SETTINGS` | `TRUE` | ✅ 確認済み（v1.5実機検証） |
 | ハイエンドランチャーアニメーション | `SEC_FLOATING_FEATURE_LAUNCHER_CONFIG_ANIMATION_TYPE` | `HighEnd` | ✅ 確認済み（v1.5実機検証） |
+| 処理速度（パフォーマンスモード） | `SEC_FLOATING_FEATURE_COMMON_SUPPORT_HIGH_PERFORMANCE_MODE` / `SEC_FLOATING_FEATURE_SYSTEM_SUPPORT_ENHANCED_CPU_RESPONSIVENESS` / `SEC_FLOATING_FEATURE_SYSTEM_SUPPORT_ENHANCED_PROCESSING` | `TRUE` | ✅ 確認済み（v1.7実機検証。タグだけでは項目が出ず、起動時にsettings値 `enhanced_processing` / `sem_enhanced_cpu_responsiveness` が未設定の場合のみ書き込むことで表示。ユーザーの選択は保持） |
 
 v1.5を実機検証し、Game Launcher以外は動作確認できました。
 Game LauncherはOne UI 5.1ではGaming Hubに改名されており、SC-56Bでは
@@ -71,18 +74,22 @@ Game Booster側の機能で、このタグとは別物です。
 
 なお、フラッシュ通知・超省電力モード・かんたんモードはSC-56Bでは
 最初から `TRUE` だったため、このモジュールでは触っていません。
-高パフォーマンスモードは解像度切替とセットの情報が多く、720pの
-この端末には入れていません。
+解像度切替タグは720pパネルのため入れていません。
+AOD・DeX・BixbyはSC-56Bに実体パッケージがなく、タグだけでは有効化できませんでした。
 
 ## インストール
 
 前提：Magiskでroot取得済みのSC-56B（純正One UI）。
 
-1. Releasesから `SC56B-Flagship-Feature-v1.5.zip` をダウンロード
+1. Releasesから `SC56B-Flagship-Feature-v1.7.zip` をダウンロード
 2. Magiskアプリ → モジュール → ストレージからインストール → zipを選択
 3. 再起動
 4. クイック設定パネルの編集画面で「画面録画」タイルを追加
    （タイルは起動して約1分後に現れることがあります）
+5. 設定で「処理速度」を検索して、最適化／高速／最速を選ぶ
+   （項目が出ない場合は、もう一度再起動してから確認してください。
+   初回起動時にsettings値を書き込むため、表示まで1回余分に
+   再起動が要る場合があります）
 
 ハイエンドアニメーションを見る場合は、開発者向けオプションの
 アニメーションスケールをオフ以外にしてください。Dimensity 700では
@@ -96,6 +103,7 @@ Game Booster側の機能で、このタグとは別物です。
 
 ## 変更履歴
 
+- **v1.7** — 処理速度（パフォーマンスモード）切替を追加。実機確認済み。
 - **v1.6** — Magiskアプリ内アップデート対応（updateJson追加）。タグの変更なし。
 - **v1.5** — GitHub公開用に作者名（Y2K5Editor）と説明文を整備。タグの変更なし。
 - **v1.4** — モジュール名を「SC56B Flagship Feature」に変更。
